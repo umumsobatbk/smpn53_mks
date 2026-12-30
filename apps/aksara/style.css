@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Efek Animasi Surat Terbang (Loading) */
+        @keyframes fly-mail {
+            0% { transform: translate(-30px, 30px) rotate(-15deg) scale(0.8); opacity: 0; }
+            30% { transform: translate(-10px, 10px) rotate(-5deg) scale(1); opacity: 1; }
+            70% { transform: translate(10px, -10px) rotate(5deg) scale(1.1); opacity: 1; }
+            100% { transform: translate(40px, -40px) rotate(15deg) scale(0.8); opacity: 0; }
+        }
+        .animate-fly-mail {
+            animation: fly-mail 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Autocomplete Dropdown Styles */
+        .autocomplete-items {
+            position: absolute; border: 1px solid #d4d4d4; border-bottom: none; border-top: none; z-index: 99;
+            top: 100%; left: 0; right: 0; max-height: 200px; overflow-y: auto; background-color: white; border-radius: 0 0 8px 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .autocomplete-items div { padding: 10px; cursor: pointer; background-color: #fff; border-bottom: 1px solid #d4d4d4; font-size: 0.875rem; }
+        .autocomplete-items div:hover { background-color: #e9e9e9; }
+        .autocomplete-active { background-color: DodgerBlue !important; color: #ffffff; }
+
+        @media print {
+            /* Kita atur margin langsung di kertas cetak, bukan di div-nya */
+            @page { size: 215mm 330mm; margin: 15mm 20mm; } 
+            
+            /* Hancurkan semua kuncian tinggi layar agar kertas bisa panjang ke bawah */
+            html, body, #root, .min-h-screen { 
+                background-color: #ffffff !important; 
+                height: auto !important; 
+                min-height: auto !important; 
+                overflow: visible !important; 
+                position: relative !important;
+            }
+            
+            /* Sembunyikan elemen UI aplikasi (Sidebar, Navbar, dll) */
+            aside, main, .no-print { 
+                display: none !important; 
+            }
+            
+            /* Bebaskan area surat agar mengalir alami mengikuti isi teks */
+            .print-area { 
+                display: block !important; 
+                position: relative !important; /* Ini kunci utamanya! Harus relative */
+                width: 100% !important; 
+                height: auto !important;
+                padding: 0 !important; 
+                margin: 0 !important;
+                box-shadow: none !important; 
+                overflow: visible !important;
+            }
+            
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+		
+		/* --- KUSTOMISASI GLOBAL SWEETALERT PREMIUM (LUXURY EDITION) --- */
+        div:where(.swal2-container) div:where(.swal2-popup) {
+            border-radius: 2.5rem !important; /* Ekstra melengkung ala iOS */
+            font-family: 'Inter', sans-serif !important;
+            background: linear-gradient(145deg, #ffffff, #f8fafc) !important; /* Gradasi background halus */
+            border: 1px solid rgba(255, 255, 255, 0.8) !important;
+            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.5) !important;
+            padding: 2.5em 2em !important;
+        }
+        /* Judul Mengkilap (Gradient Text) */
+        div:where(.swal2-container) h2:where(.swal2-title) {
+            font-weight: 900 !important;
+            font-size: 1.8rem !important;
+            background: linear-gradient(to right, #1e293b, #3b82f6, #6366f1) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            letter-spacing: -0.02em !important;
+            margin-bottom: 0.5rem !important;
+        }
+        /* Teks Keterangan Elegan */
+        div:where(.swal2-container) div:where(.swal2-html-container) {
+            color: #64748b !important;
+            font-weight: 600 !important;
+            font-size: 1.05rem !important;
+            line-height: 1.6 !important;
+        }
+        /* Bentuk Dasar Tombol */
+        div:where(.swal2-container) button:where(.swal2-styled) {
+            border-radius: 1.25rem !important;
+            font-weight: 900 !important;
+            padding: 14px 36px !important;
+            letter-spacing: 0.05em !important;
+            text-transform: uppercase !important;
+            font-size: 0.85rem !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        /* Tombol OK / Biru (Glowing 3D) */
+        div:where(.swal2-container) button:where(.swal2-confirm) {
+            background: linear-gradient(135deg, #3b82f6, #6366f1) !important;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5), inset 0 2px 4px rgba(255,255,255,0.3) !important;
+            color: #ffffff !important;
+            border: none !important;
+        }
+        div:where(.swal2-container) button:where(.swal2-confirm):hover {
+            transform: translateY(-4px) scale(1.02) !important;
+            box-shadow: 0 20px 35px -5px rgba(99, 102, 241, 0.6), inset 0 2px 4px rgba(255,255,255,0.4) !important;
+        }
+        /* Tombol Batal / Merah (Soft Hapus) */
+        div:where(.swal2-container) button:where(.swal2-deny) {
+            background: linear-gradient(135deg, #ef4444, #e11d48) !important;
+            box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.5) !important;
+        }
+        div:where(.swal2-container) button:where(.swal2-deny):hover {
+            transform: translateY(-4px) scale(1.02) !important;
+            box-shadow: 0 20px 35px -5px rgba(239, 68, 68, 0.6) !important;
+        }
+        /* Tombol Cancel Biasa (Silver Elegan) */
+        div:where(.swal2-container) button:where(.swal2-cancel) {
+            background: #f1f5f9 !important;
+            color: #64748b !important;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,1), 0 4px 10px -2px rgba(0,0,0,0.05) !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+        div:where(.swal2-container) button:where(.swal2-cancel):hover {
+            background: #e2e8f0 !important;
+            color: #0f172a !important;
+            transform: translateY(-2px) !important;
+        }
+        /* Ikon Punya Bayangan Timbul */
+        div:where(.swal2-container) div:where(.swal2-icon) {
+            border-width: 0.25em !important;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.15)) !important;
+            margin-bottom: 2rem !important;
+        }
+
+/* ===================== DAFTAR DOKUMEN ===================== */
+.arsip-filter { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:16px; }
+.arsip-judul, .arsip-cari, .arsip-opsi { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.arsip-judul { justify-content:space-between; margin-bottom:12px; }
+.arsip-judul h3 { font-size:18px; font-weight:700; color:#0f172a; }
+.arsip-judul h3 span { font-size:13px; font-weight:500; color:#64748b; margin-left:8px; }
+.arsip-filter input, .arsip-filter select, .arsip-filter button { height:40px; border:1px solid #cbd5e1; border-radius:10px; padding:0 12px; font-size:14px; background:#fff; color:#334155; }
+.arsip-filter button { display:inline-flex; align-items:center; gap:6px; font-weight:600; }
+.arsip-filter .arsip-buat { background:#2563eb; border-color:#2563eb; color:#fff; }
+.arsip-cari input { flex:1; min-width:0; }
+.arsip-toggle { display:none !important; }
+.arsip-opsi { margin-top:8px; }
+.arsip-opsi label { display:flex; align-items:center; gap:6px; font-size:13px; color:#64748b; }
+
+.arsip-wadah { background:#fff !important; border:1px solid #e2e8f0 !important; border-radius:14px !important; box-shadow:none !important; min-height:0 !important; max-height:none !important; overflow:visible !important; padding:8px 0; }
+.arsip-wadah > div { flex:none !important; overflow:visible !important; }
+.arsip-wadah > div.blur-\[80px\] { display:none; }
+.arsip-tabel { min-width:0 !important; border-spacing:0 !important; }
+.arsip-tabel thead { position:static !important; }
+.arsip-tabel thead tr { background:#f1f5f9 !important; box-shadow:none !important; }
+.arsip-tabel th { width:auto !important; color:#475569 !important; font-size:12px !important; letter-spacing:.04em !important; padding:10px 12px !important; border-radius:0 !important; }
+.arsip-tabel tbody tr { background:#fff !important; box-shadow:none !important; transform:none !important; }
+.arsip-tabel tbody tr:hover { background:#f8fafc !important; }
+.arsip-tabel tbody td { border:0 !important; border-bottom:1px solid #eef2f7 !important; border-radius:0 !important; padding:12px !important; overflow-wrap:break-word; }
+.arsip-tabel tbody td div, .arsip-tabel tbody td span { font-size:13px !important; letter-spacing:0 !important; white-space:normal; }
+.arsip-tabel tbody td:nth-child(2) .font-bold { font-size:14px !important; }
+.arsip-tabel tbody td:nth-child(2) .w-8, .arsip-tabel tbody td:nth-child(4) .p-1 { display:none; }
+.arsip-tabel td:last-child > div { flex-wrap:wrap; border:0 !important; box-shadow:none !important; background:transparent !important; opacity:1 !important; }
+.arsip-tabel td:last-child button:not(:hover):not(:focus-visible) { background:#f1f5f9; color:#475569; }
+.arsip-tabel td:last-child button[title="Hapus Surat"]:not(:hover) { background:#fef2f2; color:#dc2626; }
+main:has(.arsip-wadah) .fixed.right-6 { opacity:.75; }
+@media screen and (min-width:768px) { #main-scroll-area:has(.arsip-wadah) { padding-right:5rem !important; } }
+
+/* ----- HP: baris jadi kartu, filter dilipat ----- */
+@media screen and (max-width:767px) {
+    .arsip-judul .arsip-buat { width:100%; justify-content:center; }
+    .arsip-toggle { display:inline-flex !important; }
+    .arsip-opsi { display:none; }
+    .arsip-opsi.buka { display:grid; grid-template-columns:1fr; }
+    .arsip-opsi label input { flex:1; }
+    .arsip-wadah { background:transparent !important; border:0 !important; }
+    .arsip-tabel, .arsip-tabel tbody { display:block; }
+    .arsip-tabel thead { display:none; }
+    .arsip-tabel tbody tr { display:grid; grid-template-columns:1fr auto; grid-template-areas:"jenis tanggal" "siswa siswa" "nomor nomor" "aksi aksi"; border:1px solid #e2e8f0; border-radius:14px; margin-bottom:10px; padding:8px 0; }
+    .arsip-tabel tbody td { display:block; min-width:0; border:0 !important; padding:4px 14px !important; }
+    .arsip-tabel tbody td:nth-child(1) { grid-area:jenis; }
+    .arsip-tabel tbody td:nth-child(2) { grid-area:siswa; }
+    .arsip-tabel tbody td:nth-child(3) { grid-area:nomor; }
+    .arsip-tabel tbody td:nth-child(4) { grid-area:tanggal; }
+    .arsip-tabel tbody td:nth-child(5) { grid-area:aksi; padding-top:8px !important; }
+    .arsip-tabel tbody td[colspan] { grid-column:1 / -1; grid-area:auto; }
+    .arsip-tabel td:last-child > div { width:100% !important; justify-content:space-between; }
+    .arsip-tabel td:last-child button { padding:10px !important; }
+}
+/* jumlah dokumen sudah tampil di judul */
+.arsip-wadah .bg-slate-900\/5 { display:none !important; }
+
+@media screen and (max-width:767px) { #main-scroll-area footer { padding-left:12px; padding-right:72px; text-align:center; } }
+
+/* ----- Warna kolom riwayat: Nomor, Siswa, Kategori, Tanggal, Aksi ----- */
+.arsip-wadah .arsip-tabel thead th:nth-child(1) { background:#dbeafe !important; color:#1e40af !important; }
+.arsip-wadah .arsip-tabel thead th:nth-child(2) { background:#ccfbf1 !important; color:#115e59 !important; }
+.arsip-wadah .arsip-tabel thead th:nth-child(3) { background:#ede9fe !important; color:#5b21b6 !important; }
+.arsip-wadah .arsip-tabel thead th:nth-child(4) { background:#fef3c7 !important; color:#92400e !important; }
+.arsip-wadah .arsip-tabel thead th:nth-child(5) { background:#f1f5f9 !important; }
+.arsip-tabel tbody td:nth-child(1):not([colspan]) { background:#eff6ff; }
+.arsip-tabel tbody td:nth-child(2) { background:#f0fdfa; }
+.arsip-tabel tbody td:nth-child(3) { background:#f5f3ff; }
+.arsip-tabel tbody td:nth-child(4) { background:#fffbeb; }
+
+/* Nomor surat tegas, nama pembuat sesuai penulisan aslinya */
+.arsip-tabel tbody td div.arsip-nomor { font-size:14px !important; }
+.arsip-tabel tbody td div.arsip-pembuat { font-size:12px !important; text-transform:none; flex-wrap:wrap; }
+.arsip-tabel tbody td div.arsip-pembuat span { font-size:12px !important; font-weight:600; text-transform:none; background:none; border:0; box-shadow:none; padding:0; color:#1e40af; }
+
+@media screen and (max-width:767px) {
+    .arsip-tabel tbody tr { grid-template-areas:"nomor nomor" "jenis tanggal" "siswa siswa" "aksi aksi"; overflow:hidden; padding:0; }
+    .arsip-tabel tbody td { padding:8px 14px !important; }
+    .arsip-tabel tbody td:nth-child(1) { grid-area:nomor; }
+    .arsip-tabel tbody td:nth-child(3) { grid-area:jenis; }
+}
+
+/* Kalimat penjelas di bawah judul "Daftar Dokumen" */
+.arsip-judul h3::after { content:"Semua surat yang sudah dibuat. Cari, lihat, cetak, atau kirim dokumen dari sini."; display:block; margin-top:2px; font-size:13px; font-weight:400; color:#64748b; }
+
+/* ----- Laptop: isi tabel rata tengah, tombol aksi tetap satu baris ----- */
+@media screen and (min-width:768px) {
+    .arsip-tabel th, .arsip-tabel tbody td { text-align:center !important; vertical-align:middle; }
+    .arsip-tabel tbody td > div { justify-content:center; }
+    .arsip-tabel td:last-child { width:1%; white-space:nowrap; }
+    .arsip-tabel td:last-child > div { flex-wrap:nowrap; width:max-content; margin:0 auto; }
+    .arsip-tabel td:last-child button { flex-shrink:0; }
+}
+
+.arsip-waktu { width:100%; text-align:right; font-size:12px; color:#64748b; }
+
+/* Footer disembunyikan */
+#main-scroll-area footer { display:none !important; }

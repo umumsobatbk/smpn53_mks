@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    // Di HP, tampilan otomatis seperti diperkecil ke 75%
+    (function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      function atur() {
+        m.content = screen.width < 600 ? 'width=' + Math.round(screen.width / 0.75) : 'width=device-width, initial-scale=1.0';
+      }
+      atur();
+      window.addEventListener('orientationchange', function () { setTimeout(atur, 300); });
+    })();
+    </script>
+    <title>Sobat BK | Pro</title>
+<link rel="manifest" href="../../manifest.json">
+    <meta name="theme-color" content="#8b5cf6">
+    <link rel="apple-touch-icon" href="../../assets/logo-sobatbk.png">
+	
+	<link rel="icon" type="image/png" href="../../assets/logo-sobatbk.png">
+	<link rel="apple-touch-icon" href="../../assets/logo-sobatbk.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+	<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+	<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.1/dist/browser-image-compression.js"></script>
+	<link rel="stylesheet" href="style.css">
+
+    
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900 flex flex-col min-h-screen">
+
+    <div id="public-view" class="flex-1 flex flex-col">
+        <header class="ab-header" id="public-header">
+            <div class="ab-wrap ab-header-in">
+                <a href="#" class="ab-brand" onclick="navigasiPublic('page-beranda', document.querySelector('[data-pages~=&quot;page-beranda&quot;]')); return false;">
+                    <img src="../../assets/logo-sobatbk.png" alt="Logo SOBAT BK" onerror="this.style.display='none'">
+                    <span>SOBAT BK</span>
+                </a>
+                <label class="ab-search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#46526F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"></path></svg>
+                    <input id="cari-beranda" type="search" aria-label="Cari layanan atau aplikasi" placeholder="Cari layanan atau aplikasi…" oninput="cariBeranda(this.value)" autocomplete="off">
+                </label>
+                <nav aria-label="Menu utama" class="ab-nav">
+                    <button type="button" class="nav-btn-public ab-nav-link is-active" data-pages="page-beranda" onclick="navigasiPublic('page-beranda', this)">Beranda</button>
+                    <button type="button" class="nav-btn-public ab-nav-link" data-pages="page-berita" onclick="navigasiPublic('page-berita', this)">Kabar</button>
+                    <button type="button" class="nav-btn-public ab-nav-link" data-pages="page-karya page-galeri" onclick="navigasiPublic('page-karya', this)">Karya &amp; Galeri</button>
+                    <button type="button" class="nav-btn-public ab-nav-link" data-pages="page-qna" onclick="navigasiPublic('page-qna', this)">Tanya Jawab</button>
+                    <button type="button" onclick="refreshPublicData()" title="Perbarui data" aria-label="Perbarui data" id="btn-refresh" class="ab-refresh">
+                        <i class="ph-bold ph-arrows-clockwise" id="icon-refresh"></i>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="ab-main-shell flex-1 w-full relative pb-16">
+            
+            <div id="page-beranda" class="public-page block">
+
+				<!-- PILIH PERAN -->
+				<section class="ab-wrap ab-hero">
+					<span class="ab-eyebrow">Selamat datang di Superapp SOBAT BK<span class="ab-sekolah-hero" data-identitas="nama">SMP Negeri 16 Makassar</span></span>
+					<h1>Layanan Bimbingan &amp; Konseling Terpadu</h1>
+					<p class="ab-lead">Silakan pilih peran Anda untuk mengakses layanan konsultasi, pelaporan, asesmen, dan administrasi BK dalam satu portal yang aman dan terpantau.</p>
+					<div class="ab-roles">
+<button type="button" class="ab-tile ab-role " onclick="masukSebagai('siswa')">
+<span class="ab-role-ico" style="background:#E3EAFB"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D3FAE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"></path></svg></span>
+<span class="ab-role-name">Siswa</span>
+<span class="ab-role-desc">Konsultasi, booking jadwal, isi angket, dan ikuti tes bersama Guru BK.</span>
+<span class="ab-role-cta">Masuk sebagai Siswa <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></span>
+</button>
+<button type="button" class="ab-tile ab-role " onclick="masukSebagai('ortu')">
+<span class="ab-role-ico" style="background:#FEF0CF"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+<span class="ab-role-name">Orang Tua</span>
+<span class="ab-role-desc">Masuk dengan NISN anak dan nomor HP terdaftar untuk menyampaikan laporan, saran, dan izin.</span>
+<span class="ab-role-cta">Masuk sebagai Orang Tua <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></span>
+</button>
+<button type="button" class="ab-tile ab-role ab-role-dark" onclick="window.parent === window ? location.href = '../../guru.html' : showLoginModal()">
+<span class="ab-role-ico" style="background:#F59E0B"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4"></path></svg></span>
+<span class="ab-role-name">Guru BK</span>
+<span class="ab-role-desc">Kelola layanan dan administrasi BK di Ruang Guru BK.</span>
+<span class="ab-role-cta">Buka Ruang Guru BK <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14 M13 6l6 6-6 6"></path></svg></span>
+</button>
+					</div>
+				</section>
+
+				<!-- BADAN: UTAMA + RAIL -->
+				<section class="ab-wrap ab-body">
+					<div class="ab-main">
+
+						<p id="cari-kosong" class="ab-empty" hidden>Tidak ada layanan atau aplikasi yang cocok. Coba kata kunci lain.</p>
+
+						<div id="blok-layanan-cepat">
+							<h2 class="ab-h2">Layanan cepat</h2>
+							<div id="layanan-cepat" class="ab-quick-grid">
+<button type="button" class="ab-tile ab-quick" data-cari="laporan" onclick="bukaLayananCepat('lapor')">
+<span class="ab-quick-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5 M9 13h6 M9 17h6"></path></svg></span><span class="ab-quick-teks"><span class="ab-quick-name">Laporan</span><span class="ab-quick-ket">Laporkan masalah atau kejadian</span></span></button>
+<button type="button" class="ab-tile ab-quick" data-cari="konsultasi" onclick="bukaLayananCepat('konsultasi')">
+<span class="ab-quick-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span class="ab-quick-teks"><span class="ab-quick-name">Konsultasi</span><span class="ab-quick-ket">Chat langsung dengan Guru BK</span></span></button>
+<button type="button" class="ab-tile ab-quick" data-cari="booking jadwal" onclick="bukaLayananCepat('booking')">
+<span class="ab-quick-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M16 3v4 M8 3v4 M4 10h16"></path></svg></span><span class="ab-quick-teks"><span class="ab-quick-name">Booking Jadwal</span><span class="ab-quick-ket">Atur jadwal bertemu Guru BK</span></span></button>
+<button type="button" class="ab-tile ab-quick" data-cari="saran" onclick="bukaLayananCepat('saran')">
+<span class="ab-quick-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6 M10 21h4 M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"></path></svg></span><span class="ab-quick-teks"><span class="ab-quick-name">Saran</span><span class="ab-quick-ket">Sampaikan ide dan masukan</span></span></button>
+<button type="button" class="ab-tile ab-quick" data-cari="izin" onclick="bukaLayananCepat('izin')">
+<span class="ab-quick-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z M7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1 M9 14l2 2 4-4"></path></svg></span><span class="ab-quick-teks"><span class="ab-quick-name">Izin</span><span class="ab-quick-ket">Ajukan izin tidak masuk</span></span></button>
+							</div>
+						</div>
+
+						<div id="blok-aplikasi">
+							<div class="ab-h2-row">
+								<h2 class="ab-h2">Aplikasi BK</h2>
+								<button type="button" class="ab-link" onclick="navigasiPublic('page-portal', null)"><span id="beranda-portal-count">Buka semua aplikasi</span></button>
+							</div>
+							<div id="beranda-portal" class="ab-app-grid"></div>
+						</div>
+
+						<!-- VIDEO TERBARU -->
+						<div>
+							<div class="ab-h2-row">
+								<h2 class="ab-h2">Video terbaru</h2>
+								<button type="button" class="ab-link" onclick="navigasiPublic('page-video', null)">Lihat semua video</button>
+							</div>
+							<div id="beranda-video" class="ab-video-grid"></div>
+						</div>
+
+
+						
+
+					</div>
+
+					<!-- RAIL -->
+					<aside class="ab-rail">
+						<div class="ab-card ab-rail-card">
+							<div class="ab-rail-head"><span class="ab-rail-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z M16 9a4 4 0 0 1 0 6"></path></svg></span><h2>Pengumuman</h2></div>
+							<div id="beranda-pengumuman" class="ab-rail-list"></div>
+							<button type="button" class="ab-link" onclick="navigasiPublic('page-pengumuman', null)">Lihat semua pengumuman</button>
+						</div>
+						<div class="ab-card ab-rail-card">
+							<div class="ab-rail-head"><span class="ab-rail-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z M17 9h3v8a2 2 0 0 1-2 2 M8 9h5 M8 13h5 M8 16h3"></path></svg></span><h2>Kabar terbaru</h2></div>
+							<div id="beranda-berita" class="ab-rail-list"></div>
+							<button type="button" class="ab-link" onclick="navigasiPublic('page-berita', document.querySelector('[data-pages~=&quot;page-berita&quot;]'))">Lihat semua kabar</button>
+						</div>
+					</aside>
+				</section>
+
+<div class="ab-wrap ab-penuh">
+<!-- GALERI AUTO-SLIDE -->
+						<div>
+							<div class="ab-h2-row">
+								<h2 class="ab-h2">Galeri kegiatan</h2>
+								<button type="button" class="ab-link" onclick="navigasiPublic('page-galeri', null)">Lihat semua galeri</button>
+							</div>
+							<div id="beranda-galeri-wrap" class="ab-card ab-galeri">
+								<div class="galeri-wrapper" id="galeri-slide-outer">
+									<div class="galeri-track" id="galeri-track"></div>
+								</div>
+								<div class="flex justify-center gap-2 mt-4" id="galeri-dots"></div>
+							</div>
+						</div>
+<!-- TESTIMONI -->
+						<div>
+							<div class="ab-h2-row">
+								<h2 class="ab-h2">Testimoni terbaru</h2>
+								<button type="button" class="ab-link" onclick="navigasiPublic('page-testimoni', null)">Lihat semua testimoni</button>
+							</div>
+							<div id="beranda-testimoni" class="scroll-x flex gap-4 pb-3"></div>
+						</div>
+</div>
+
+<div class="ab-wrap ab-quote-bawah">
+						<!-- KUTIPAN MOTIVASI -->
+						<div class="ab-quote">
+							<p id="kutipan-teks" class="ab-quote-text kutipan-anim"></p>
+							<div class="flex gap-2 mt-5" id="kutipan-dots"></div>
+						</div>
+</div>
+			</div>
+			
+			<div id="page-layanan" class="public-page hidden min-h-screen ab-dark-page">
+
+				<!-- SUB HALAMAN 1: LANDING -->
+				<div id="layanan-landing" class="layanan-sub">
+					<div class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 overflow-hidden">
+						<!-- Background dekorasi -->
+						<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+						<div class="absolute top-20 left-1/4 w-96 h-96 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);"></div>
+						<div class="absolute bottom-10 right-1/4 w-80 h-80 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);"></div>
+
+						<div class="relative z-10 max-w-4xl mx-auto text-center">
+							<!-- Badge -->
+							<span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-5 py-2 rounded-full text-[11px] font-bold tracking-widest uppercase mb-6 text-white shadow-sm">
+								<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Layanan Bimbingan & Konseling
+							</span>
+
+							<!-- Judul -->
+							<h2 class="text-4xl md:text-6xl font-extrabold text-white mb-4 leading-tight tracking-tight drop-shadow-md">
+								Ruang <span style="background: linear-gradient(90deg, #f59e0b, #fcd34d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Layanan BK</span>
+							</h2>
+							<p class="text-blue-100/80 text-sm md:text-lg max-w-2xl mx-auto leading-relaxed font-light mb-10">
+								Sampaikan laporan, konsultasi, booking jadwal, saran, dan izin secara online. Aman, mudah, dan terpantau langsung oleh Guru BK.
+							</p>
+
+							<!-- Preview 5 Layanan -->
+							<div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-12 max-w-3xl mx-auto" id="preview-layanan"></div>
+
+							<!-- Tombol Masuk & Daftar -->
+							<div class="flex flex-col sm:flex-row gap-4 justify-center">
+								<button onclick="navigasiLayanan('layanan-login')"
+									class="bg-amber-500 text-blue-900 font-extrabold px-10 py-4 rounded-full shadow-xl shadow-amber-500/30 hover:shadow-amber-500/50 hover:-translate-y-1 transition inline-flex items-center justify-center gap-2 text-sm">
+									<i class="ph-bold ph-sign-in"></i> Masuk ke Layanan
+								</button>
+								<button onclick="navigasiLayanan('layanan-register')"
+									class="bg-white/10 backdrop-blur border border-white/20 text-white font-extrabold px-10 py-4 rounded-full hover:bg-white/20 hover:-translate-y-1 transition inline-flex items-center justify-center gap-2 text-sm">
+									<i class="ph-bold ph-user-plus"></i> Buat Akun Baru
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- SUB HALAMAN 2: LOGIN -->
+				<div id="layanan-login" class="layanan-sub hidden">
+					<div class="min-h-screen flex items-center justify-center px-4 py-20">
+						<div class="w-full lg-wrap">
+							<!-- Kartu Login -->
+							<div class="bg-white rounded-[2rem] shadow-2xl overflow-hidden lg-kartu">
+								<!-- Header kartu -->
+								<div class="lg-sisi">
+									<h3>Masuk Layanan BK</h3>
+									<p id="sub-login-layanan">Orang tua: NISN anak &amp; nomor HP terdaftar</p>
+									<ul>
+										<li><i class="ph-fill ph-chats-circle"></i> Konsultasi dengan Guru BK</li>
+										<li><i class="ph-fill ph-megaphone"></i> Sampaikan laporan dan saran</li>
+										<li><i class="ph-fill ph-calendar-check"></i> Ajukan izin dan jadwal temu</li>
+									</ul>
+								</div>
+
+								<!-- Form Login -->
+								<div class="p-8 space-y-5 lg-form">
+									<div>
+										<div class="grid grid-cols-2 gap-2 mb-4 lg-peran">
+											<button type="button" id="peran-login-ortu" onclick="pilihPeranLogin('ortu')" class="py-2.5 rounded-xl text-xs font-bold border-2 border-blue-500 bg-blue-50 text-blue-700 transition">Orang Tua</button>
+											<button type="button" id="peran-login-siswa" onclick="pilihPeranLogin('siswa')" class="py-2.5 rounded-xl text-xs font-bold border-2 border-slate-200 text-slate-500 hover:border-blue-400 transition">Siswa</button>
+										</div>
+										<label id="lbl-login-user" class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">NISN Anak</label>
+										<div class="relative">
+											<input id="login-username" type="text" inputmode="numeric" placeholder="Masukkan NISN anak"
+												class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 pl-11 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition">
+											<i class="ph-fill ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 text-lg"></i>
+										</div>
+									</div>
+									<div>
+										<label id="lbl-login-pass" class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Nomor HP Orang Tua</label>
+										<div class="relative">
+											<input id="login-nohp" type="tel" placeholder="Contoh: 081234567890"
+												class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 pl-11 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition">
+											<i class="ph-fill ph-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-300 text-lg"></i>
+										</div>
+									</div>
+
+									<!-- PIN pengaman (muncul bila akun memasang PIN) -->
+									<div id="login-field-pin" class="hidden">
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">PIN Pengaman</label>
+										<input id="login-pin" type="password" inputmode="numeric" maxlength="8" placeholder="4-8 angka"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition">
+									</div>
+
+									<!-- CAPTCHA -->
+									<div id="captcha-box-login" class="hidden">
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Verifikasi</label>
+										<div class="bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
+											<p id="captcha-soal-login" class="font-extrabold text-slate-700 text-sm"></p>
+											<button onclick="buatCaptcha('login')" class="text-blue-500 hover:text-blue-700 transition">
+												<i class="ph-bold ph-arrows-clockwise"></i>
+											</button>
+										</div>
+										<input id="captcha-jawab-login" type="number" placeholder="Tulis jawaban di sini"
+											class="w-full mt-2 bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition">
+									</div>
+
+									<button onclick="prosesLogin()"
+										class="w-full bg-gradient-to-r from-blue-900 to-blue-700 text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-blue-900/30 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+										<i class="ph-bold ph-sign-in"></i> Masuk Sekarang
+									</button>
+
+									<p class="text-center text-xs text-slate-400">Orang tua belum punya akun?
+										<button onclick="navigasiLayanan('layanan-register')" class="text-blue-600 font-bold hover:underline">Daftar di sini</button>
+									</p>
+									<p class="text-center text-xs text-slate-400">
+										<button onclick="navigasiLayanan('layanan-landing')" class="text-slate-400 hover:text-blue-600 transition flex items-center gap-1 mx-auto">
+											<i class="ph-bold ph-arrow-left"></i> Kembali ke Landing
+										</button>
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- SUB HALAMAN 3: REGISTER -->
+				<div id="layanan-register" class="layanan-sub hidden">
+					<div class="min-h-screen flex items-center justify-center px-4 py-20">
+						<div class="w-full lg-wrap">
+							<div class="bg-white rounded-[2rem] shadow-2xl overflow-hidden lg-kartu">
+								<!-- Header -->
+								<div class="lg-sisi">
+									<h3>Daftar Akun Orang Tua</h3>
+									<p>Siswa tidak perlu mendaftar: masuk memakai akun sekolah (NISN)</p>
+									<ul>
+										<li><i class="ph-fill ph-number-circle-one"></i> Isi NISN anak dan data Anda</li>
+										<li><i class="ph-fill ph-number-circle-two"></i> Nomor HP dicocokkan dengan data sekolah</li>
+										<li><i class="ph-fill ph-number-circle-three"></i> Masuk setelah akun aktif</li>
+									</ul>
+								</div>
+
+								<!-- Form Register -->
+								<div class="p-8 space-y-4 lg-form">
+									<div class="bg-blue-50 border border-blue-100 rounded-xl p-3 text-[11px] text-blue-800 leading-relaxed">
+										Isi <b>NISN anak</b> dan <b>nomor HP</b> Anda. Bila nomor HP sama dengan data ayah/ibu/wali di sekolah, akun langsung aktif. Bila berbeda, akun menunggu verifikasi Guru BK.
+									</div>
+									<div id="grid-status-daftar" class="hidden"></div>
+
+									<div>
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">NISN Anak</label>
+										<input id="reg-username" type="text" inputmode="numeric" placeholder="Nomor Induk Siswa Nasional anak"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+									<div>
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Nama Orang Tua / Wali</label>
+										<input id="reg-nama" type="text" placeholder="Nama lengkap Anda"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+									<div>
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Nomor HP</label>
+										<input id="reg-nohp" type="tel" placeholder="Contoh: 081234567890"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+
+									<div>
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Hubungan dengan Siswa</label>
+										<select id="reg-hubungan" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+											<option value="Ayah">Ayah</option><option value="Ibu">Ibu</option><option value="Wali">Wali</option>
+										</select>
+									</div>
+									<!-- Field Dinamis (tidak dipakai lagi) -->
+									<div id="reg-field-kelas" class="hidden">
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Kelas</label>
+										<input id="reg-kelas" type="text" placeholder="Contoh: VIII A"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+									<div id="reg-field-nama-siswa" class="hidden">
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Nama Siswa</label>
+										<input id="reg-nama-siswa" type="text" placeholder="Nama lengkap siswa"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+									<div id="reg-field-alamat" class="hidden">
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Alamat</label>
+										<input id="reg-alamat" type="text" placeholder="Alamat lengkap"
+											class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+
+									<!-- CAPTCHA Register -->
+									<div id="captcha-box-register" class="hidden">
+										<label class="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Verifikasi</label>
+										<div class="bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
+											<p id="captcha-soal-register" class="font-extrabold text-slate-700 text-sm"></p>
+											<button onclick="buatCaptcha('register')" class="text-blue-500 hover:text-blue-700 transition">
+												<i class="ph-bold ph-arrows-clockwise"></i>
+											</button>
+										</div>
+										<input id="captcha-jawab-register" type="number" placeholder="Tulis jawaban di sini"
+											class="w-full mt-2 bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 transition">
+									</div>
+
+									<button onclick="prosesRegister()"
+										class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-extrabold py-4 rounded-xl shadow-lg hover:shadow-emerald-500/30 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+										<i class="ph-bold ph-user-plus"></i> Daftar Sekarang
+									</button>
+
+									<p class="text-center text-xs text-slate-400">Sudah punya akun?
+										<button onclick="navigasiLayanan('layanan-login')" class="text-blue-600 font-bold hover:underline">Masuk di sini</button>
+									</p>
+									<p class="text-center text-xs text-slate-400">
+										<button onclick="navigasiLayanan('layanan-landing')" class="text-slate-400 hover:text-blue-600 transition flex items-center gap-1 mx-auto">
+											<i class="ph-bold ph-arrow-left"></i> Kembali ke Landing
+										</button>
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- SUB HALAMAN 4: DASHBOARD PENGGUNA -->
+				<div id="layanan-dashboard" class="layanan-sub hidden">
+					<div class="min-h-screen px-4 py-10 mx-auto ds-wrap">
+
+						<!-- Header Dashboard -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6 mb-8 flex items-center justify-between ds-kepala">
+							<div class="flex items-center gap-4">
+								<div class="w-14 h-14 rounded-2xl bg-amber-500 flex items-center justify-center shadow-lg shrink-0">
+									<i class="ph-fill ph-user text-white text-2xl"></i>
+								</div>
+								<div>
+									<p class="text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-1">Selamat Datang</p>
+									<h3 id="dashboard-nama-pengguna" class="text-xl font-extrabold text-white leading-tight">-</h3>
+									<span id="dashboard-status-pengguna" class="inline-block bg-amber-500/20 text-amber-300 text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mt-1">-</span>
+								</div>
+							</div>
+							<div class="flex items-center gap-2 shrink-0">
+							<button id="btn-atur-pin" onclick="aturPinOrtu()" class="hidden shrink-0 flex items-center gap-2 bg-white/10 text-blue-100 hover:bg-white/20 px-4 py-2.5 rounded-xl font-bold text-xs transition">
+								<i class="ph-bold ph-key"></i> PIN
+							</button>
+							<button onclick="logoutPengguna()"
+								class="shrink-0 flex items-center gap-2 bg-red-500/20 text-red-300 hover:bg-red-500 hover:text-white px-4 py-2.5 rounded-xl font-bold text-xs transition">
+								<i class="ph-bold ph-sign-out"></i> Keluar
+							</button>
+							</div>
+						</div>
+
+						<div id="ds-baru" hidden></div>
+<div class="ds-kolom">
+<div>
+<h4 class="ds-judul">Layanan</h4>
+<!-- 5 Kartu Layanan -->
+						<div id="grid-layanan-dashboard"></div>
+</div>
+
+						<!-- Riwayat Terakhir -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6">
+							<h4 class="font-extrabold text-white text-base mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-clock-countdown text-amber-400"></i> Riwayat Layanan Terakhir
+							</h4>
+							<div id="riwayat-container" class="space-y-3">
+								<p class="text-blue-300/60 text-sm text-center py-6 italic">Belum ada riwayat layanan.</p>
+							</div>
+						</div>
+					</div>
+</div>
+				</div>
+
+				<!-- SUB HALAMAN 5-9: PLACEHOLDER LAYANAN (diisi Tahap berikutnya) -->
+				<div id="layanan-lapor" class="layanan-sub hidden">
+					<div class="min-h-screen px-4 py-10 max-w-2xl mx-auto">
+
+						<!-- Header -->
+						<div class="flex items-center gap-4 mb-8">
+							<button onclick="navigasiLayanan('layanan-dashboard')"
+								class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition shrink-0">
+								<i class="ph-bold ph-arrow-left"></i>
+							</button>
+							<div>
+								<h3 class="text-xl font-extrabold text-white">Laporan</h3>
+								<p class="text-blue-200/60 text-xs mt-0.5">Laporkan tindakan perundungan atau pelanggaran</p>
+							</div>
+						</div>
+
+						<!-- Form Laporan -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6 mb-6">
+							<h4 class="font-extrabold text-white text-sm mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-flag text-red-400"></i> Buat Laporan Baru
+							</h4>
+							<div class="space-y-4">
+
+								<!-- Pilih Identitas -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Identitas Pelapor</label>
+									<div class="grid grid-cols-2 gap-2">
+										<button onclick="pilihIdentitasLapor('cantumkan', this)"
+											id="lapor-id-cantumkan"
+											class="lapor-identitas-btn py-3 rounded-xl text-xs font-bold border-2 border-white/15 text-white/60 hover:border-amber-400/50 hover:text-white transition flex items-center justify-center gap-2">
+											<i class="ph-fill ph-user-circle text-base"></i> Cantumkan Nama
+										</button>
+										<button onclick="pilihIdentitasLapor('anonim', this)"
+											id="lapor-id-anonim"
+											class="lapor-identitas-btn py-3 rounded-xl text-xs font-bold border-2 border-white/15 text-white/60 hover:border-amber-400/50 hover:text-white transition flex items-center justify-center gap-2">
+											<i class="ph-fill ph-user-slash text-base"></i> Anonim
+										</button>
+									</div>
+								</div>
+
+								<!-- Judul -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Judul Laporan</label>
+									<input id="lapor-judul" type="text" placeholder="Contoh: Perundungan di Kantin Sekolah"
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition">
+								</div>
+
+								<!-- Isi / Kronologi -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Kronologi / Isi Laporan</label>
+									<textarea id="lapor-isi" rows="5" placeholder="Ceritakan kronologi kejadian secara detail..."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition resize-none"></textarea>
+								</div>
+
+								<!-- Nama Terduga Pelaku -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Nama Terduga Pelaku</label>
+									<input id="lapor-pelaku" type="text" placeholder="Nama lengkap atau inisial"
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition">
+								</div>
+
+								<!-- Lokasi -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Lokasi Kejadian</label>
+									<input id="lapor-lokasi" type="text" placeholder="Contoh: Kantin lt. 1, Kelas VIII A, dll."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition">
+								</div>
+
+								<!-- Tanggal & Jam -->
+								<div class="grid grid-cols-2 gap-3">
+									<div>
+										<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Tanggal Kejadian</label>
+										<input id="lapor-tanggal" type="date"
+											class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-amber-400/50 focus:bg-white/10 transition [color-scheme:dark]">
+									</div>
+									<div>
+										<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Jam Kejadian</label>
+										<input id="lapor-jam" type="time"
+											class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-amber-400/50 focus:bg-white/10 transition [color-scheme:dark]">
+									</div>
+								</div>
+
+								<!-- Upload Bukti -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Bukti Foto <span class="text-white/30 normal-case font-normal">(opsional, otomatis dikompres)</span>
+									</label>
+									<div class="relative">
+										<input id="lapor-foto-input" type="file" accept="image/*" class="hidden"
+											onchange="handleUploadBuktiFoto(this)">
+										<button onclick="document.getElementById('lapor-foto-input').click()"
+											id="lapor-foto-btn"
+											class="w-full bg-white/5 border-2 border-dashed border-white/20 rounded-xl px-4 py-5 text-sm text-white/40 hover:border-amber-400/50 hover:text-white/60 hover:bg-white/10 transition flex flex-col items-center gap-2">
+											<i class="ph-fill ph-image text-2xl"></i>
+											<span class="text-xs">Klik untuk pilih foto</span>
+										</button>
+										<!-- Preview foto -->
+										<div id="lapor-foto-preview" class="hidden mt-3 relative">
+											<img id="lapor-foto-img" src="" class="w-full rounded-xl object-cover max-h-48 border border-white/15">
+											<button onclick="hapusBuktiFoto()"
+												class="absolute top-2 right-2 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center text-white hover:bg-red-600 transition">
+												<i class="ph-bold ph-x text-sm"></i>
+											</button>
+											<p id="lapor-foto-nama" class="text-[10px] text-white/40 mt-1 text-center"></p>
+										</div>
+									</div>
+									<input type="hidden" id="lapor-foto-url" value="">
+								</div>
+
+								<!-- Tombol Kirim -->
+								<button onclick="kirimLaporan()"
+									class="w-full bg-gradient-to-r from-red-500 to-rose-500 text-white font-extrabold py-4 rounded-xl shadow-lg hover:opacity-90 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+									<i class="ph-bold ph-paper-plane-tilt"></i> Kirim Laporan
+								</button>
+							</div>
+						</div>
+
+						<!-- Riwayat Laporan -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6">
+							<div class="flex items-center justify-between mb-5">
+								<h4 class="font-extrabold text-white text-sm flex items-center gap-2">
+									<i class="ph-fill ph-clock-countdown text-amber-400"></i> Riwayat Laporanku
+								</h4>
+								<button onclick="muatRiwayatLaporan()" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/70 hover:text-white px-3 py-1.5 rounded-full text-[10px] font-bold transition">
+									<i class="ph-bold ph-arrows-clockwise"></i> Refresh
+								</button>
+							</div>
+
+							<div class="flex gap-2 mb-4 flex-wrap">
+								<button onclick="filterLaporanPengguna('Semua', this)" class="lapor-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-amber-500 text-blue-900 border-amber-500">
+									Semua
+								</button>
+								<button onclick="filterLaporanPengguna('Masuk', this)" class="lapor-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Masuk
+								</button>
+								<button onclick="filterLaporanPengguna('Diproses', this)" class="lapor-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Diproses
+								</button>
+								<button onclick="filterLaporanPengguna('Selesai', this)" class="lapor-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Selesai
+								</button>
+							</div>
+
+							<div id="lapor-pengguna-list" class="space-y-3">
+								<p class="text-blue-300/60 text-sm text-center py-6 italic">Memuat riwayat...</p>
+							</div>
+
+							<div id="lapor-pengguna-paginasi" class="mt-4"></div>
+						</div>
+
+					</div>
+				</div>
+				<div id="layanan-konsultasi" class="layanan-sub hidden">
+					<div class="min-h-screen px-4 py-10 max-w-2xl mx-auto">
+
+						<!-- Header -->
+						<div class="flex items-center gap-4 mb-8">
+							<button onclick="navigasiLayanan('layanan-dashboard')"
+								class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition shrink-0">
+								<i class="ph-bold ph-arrow-left"></i>
+							</button>
+							<div>
+								<h3 class="text-xl font-extrabold text-white">Konsultasi</h3>
+								<p class="text-blue-200/60 text-xs mt-0.5">Konsultasikan masalahmu dengan Guru BK</p>
+							</div>
+						</div>
+
+						<!-- PANEL: Buat Sesi Baru -->
+						<div id="konsultasi-panel-baru" class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6 mb-6">
+							<h4 class="font-extrabold text-white text-sm mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-plus-circle text-amber-400"></i> Buat Sesi Konsultasi Baru
+							</h4>
+
+							<!-- Info batas sesi -->
+							<div id="konsultasi-info-batas" class="hidden mb-4 bg-red-500/20 border border-red-500/30 rounded-xl px-4 py-3">
+								<p class="text-red-300 text-xs font-bold flex items-center gap-2">
+									<i class="ph-fill ph-warning-circle"></i>
+									Kamu sudah memiliki 3 sesi aktif. Selesaikan atau batalkan sesi lama sebelum membuka yang baru.
+								</p>
+							</div>
+
+							<div id="konsultasi-form-baru" class="space-y-4">
+								<!-- Pilih Guru BK -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Pilih Guru BK <span class="text-red-400">*</span>
+									</label>
+									<div id="konsultasi-list-guru" class="grid grid-cols-1 gap-2">
+										<div class="flex items-center gap-2 text-blue-300/60 text-xs py-3">
+											<div class="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+											Memuat daftar Guru BK...
+										</div>
+									</div>
+								</div>
+
+								<!-- Topik -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Topik Konsultasi <span class="text-red-400">*</span>
+									</label>
+									<input id="konsultasi-topik" type="text" maxlength="100"
+										placeholder="Contoh: Masalah belajar, pemilihan jurusan, dll."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition">
+									<p class="text-white/30 text-[10px] mt-1 text-right" id="konsultasi-topik-counter">0/100</p>
+								</div>
+
+								<!-- Deskripsi Awal -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Ceritakan Masalahmu <span class="text-red-400">*</span>
+									</label>
+									<textarea id="konsultasi-deskripsi" rows="4" maxlength="500"
+										placeholder="Jelaskan secara singkat apa yang ingin kamu konsultasikan..."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition resize-none"></textarea>
+									<p class="text-white/30 text-[10px] mt-1 text-right" id="konsultasi-desk-counter">0/500</p>
+								</div>
+
+								<button onclick="kirimSesiKonsultasi()"
+									id="btn-kirim-konsultasi"
+									class="w-full bg-gradient-to-r from-blue-600 to-blue-500 text-white font-extrabold py-4 rounded-xl shadow-lg hover:opacity-90 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+									<i class="ph-bold ph-paper-plane-tilt"></i> Mulai Sesi Konsultasi
+								</button>
+							</div>
+						</div>
+
+						<!-- PANEL: Daftar Sesi -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6">
+							<div class="flex items-center justify-between mb-5">
+								<h4 class="font-extrabold text-white text-sm flex items-center gap-2">
+									<i class="ph-fill ph-chats-circle text-blue-400"></i> Sesi Konsultasiku
+								</h4>
+								<button onclick="muatSesiKonsultasi()"
+									class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/70 hover:text-white px-3 py-1.5 rounded-full text-[10px] font-bold transition">
+									<i class="ph-bold ph-arrows-clockwise" id="icon-refresh-konsultasi"></i> Refresh
+								</button>
+							</div>
+
+							<!-- Filter Tab -->
+							<div class="flex gap-2 mb-4 flex-wrap">
+								<button onclick="filterSesiKonsultasi('semua', this)"
+									class="sesi-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-amber-500 text-blue-900 border-amber-500">
+									Semua
+								</button>
+								<button onclick="filterSesiKonsultasi('Aktif', this)"
+									class="sesi-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Aktif
+								</button>
+								<button onclick="filterSesiKonsultasi('Selesai', this)"
+									class="sesi-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Selesai
+								</button>
+								<button onclick="filterSesiKonsultasi('Dibatalkan', this)"
+									class="sesi-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Dibatalkan
+								</button>
+							</div>
+
+							<div id="konsultasi-sesi-list" class="space-y-3">
+								<p class="text-blue-300/60 text-sm text-center py-6 italic">Memuat sesi...</p>
+							</div>
+						</div>
+
+						<!-- PANEL: Chat Sesi (tersembunyi, muncul saat buka sesi) -->
+						<div id="konsultasi-panel-chat" class="hidden fixed inset-0 z-[80] flex flex-col">
+
+							<!-- Header Chat -->
+							<div class="shrink-0 px-4 py-4 border-b border-white/10 flex items-center gap-3 bg-blue-950/50 backdrop-blur">
+								<button onclick="tutupPanelChat()"
+									class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition shrink-0">
+									<i class="ph-bold ph-arrow-left"></i>
+								</button>
+								<div class="flex-1 min-w-0">
+									<p id="chat-judul" class="text-white font-extrabold text-sm truncate">-</p>
+									<p id="chat-guru" class="text-blue-300/60 text-[10px] mt-0.5 truncate">-</p>
+								</div>
+								<div class="flex items-center gap-2 shrink-0">
+									<!-- TOMBOL REFRESH PENGGUNA -->
+									<button onclick="refreshChatPengguna()" id="btn-refresh-chat-pengguna"
+										class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white/70 hover:text-white flex items-center justify-center transition"
+										title="Refresh pesan">
+										<i class="ph-bold ph-arrows-clockwise text-sm" id="icon-refresh-chat-pengguna"></i>
+									</button>
+									<span id="chat-status-badge" class="text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border">-</span>
+									<button onclick="konfirmasiBatalkanSesi()"
+										id="btn-batalkan-sesi"
+										class="hidden w-9 h-9 rounded-xl bg-red-500/20 text-red-300 hover:bg-red-500 hover:text-white transition flex items-center justify-center" title="Batalkan Sesi">
+										<i class="ph-bold ph-x-circle text-sm"></i>
+									</button>
+								</div>
+							</div>
+
+							<!-- Info Sesi -->
+							<div id="chat-info-sesi" class="shrink-0 mx-4 mt-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3">
+								<p class="text-[9px] font-bold text-blue-300/60 uppercase tracking-widest mb-1">Deskripsi Awal</p>
+								<p id="chat-deskripsi-awal" class="text-white/70 text-xs leading-relaxed">-</p>
+							</div>
+
+							<!-- Area Pesan + Toast -->
+							<div class="flex-1 overflow-hidden flex flex-col relative">
+								<!-- Toast pesan baru pengguna -->
+								<div id="toast-pesan-baru-pengguna"
+									class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-10 bg-amber-500 text-blue-900 text-xs font-extrabold px-4 py-2 rounded-full shadow-lg flex items-center gap-2 animate-bounce">
+									<i class="ph-fill ph-bell-ringing"></i> Ada pesan baru!
+								</div>
+								<div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+								</div>
+							</div>
+
+							<!-- Info batas pesan -->
+							<div id="chat-batas-info" class="hidden shrink-0 mx-4 mb-2">
+								<div class="bg-amber-500/20 border border-amber-500/30 rounded-xl px-4 py-2.5 flex items-center gap-2">
+									<i class="ph-fill ph-warning text-amber-400 text-sm shrink-0"></i>
+									<p class="text-amber-300 text-[10px] font-bold">Batas 20 pesan tercapai. Buka sesi baru jika masih perlu berkonsultasi.</p>
+								</div>
+							</div>
+
+							<!-- Input Pesan -->
+							<div id="chat-input-area" class="shrink-0 px-4 pb-6 pt-3 border-t border-white/10 bg-blue-950/30">
+								<div class="flex gap-2 items-end">
+									<div class="flex-1 relative">
+										<textarea id="chat-input-pesan" rows="1" maxlength="500"
+											placeholder="Tulis pesanmu di sini..."
+											oninput="autoResizeChatInput(this); hitungKarakterChat(this)"
+											class="w-full bg-white/5 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition resize-none max-h-32"></textarea>
+										<p id="chat-karakter-counter" class="absolute bottom-2 right-3 text-white/20 text-[9px] font-bold">0/500</p>
+									</div>
+									<button onclick="kirimPesanKonsultasi()"
+										id="btn-kirim-pesan"
+										class="w-11 h-11 rounded-2xl bg-amber-500 text-blue-900 flex items-center justify-center hover:bg-amber-400 hover:-translate-y-0.5 transition shadow-lg shrink-0">
+										<i class="ph-bold ph-paper-plane-tilt text-base"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<div id="layanan-booking" class="layanan-sub hidden">
+					<div class="min-h-screen px-4 py-10 max-w-2xl mx-auto">
+
+						<!-- Header -->
+						<div class="flex items-center gap-4 mb-8">
+							<button onclick="navigasiLayanan('layanan-dashboard')"
+								class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition shrink-0">
+								<i class="ph-bold ph-arrow-left"></i>
+							</button>
+							<div>
+								<h3 class="text-xl font-extrabold text-white">Booking Konseling</h3>
+								<p class="text-blue-200/60 text-xs mt-0.5">Pesan jadwal konseling tatap muka dengan Guru BK</p>
+							</div>
+						</div>
+
+						<!-- FORM BOOKING BARU -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6 mb-6">
+							<h4 class="font-extrabold text-white text-sm mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-calendar-plus text-emerald-400"></i> Buat Booking Baru
+							</h4>
+							<div class="space-y-4">
+
+								<!-- Pilih Guru BK -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Pilih Guru BK <span class="text-red-400">*</span>
+									</label>
+									<div id="booking-list-guru" class="grid grid-cols-1 gap-2">
+										<div class="flex items-center gap-2 text-blue-300/60 text-xs py-3">
+											<div class="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+											Memuat daftar Guru BK...
+										</div>
+									</div>
+								</div>
+
+								<!-- Keperluan / Topik -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Keperluan / Topik Konseling <span class="text-red-400">*</span>
+									</label>
+									<input id="booking-keperluan" type="text" maxlength="120"
+										placeholder="Contoh: Konseling karir, masalah belajar, dll."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-emerald-400/50 focus:bg-white/10 transition">
+									<p class="text-white/30 text-[10px] mt-1 text-right" id="booking-keperluan-counter">0/120</p>
+								</div>
+
+								<!-- Deskripsi Awal -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Deskripsi Singkat Masalah <span class="text-red-400">*</span>
+									</label>
+									<textarea id="booking-deskripsi" rows="4" maxlength="500"
+										placeholder="Ceritakan secara singkat apa yang ingin kamu konsultasikan saat pertemuan..."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-emerald-400/50 focus:bg-white/10 transition resize-none"></textarea>
+									<p class="text-white/30 text-[10px] mt-1 text-right" id="booking-deskripsi-counter">0/500</p>
+								</div>
+
+								<!-- Tanggal & Jam Diinginkan -->
+								<div class="grid grid-cols-2 gap-3">
+									<div>
+										<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+											Tanggal Diinginkan <span class="text-red-400">*</span>
+										</label>
+										<input id="booking-tanggal" type="date"
+											class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-emerald-400/50 focus:bg-white/10 transition [color-scheme:dark]">
+									</div>
+									<div>
+										<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+											Jam Diinginkan <span class="text-red-400">*</span>
+										</label>
+										<select id="booking-jam"
+											class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-emerald-400/50 focus:bg-white/10 transition [color-scheme:dark] cursor-pointer">
+											<option value="" class="bg-blue-900">-- Pilih Jam --</option>
+											<option value="07:00" class="bg-blue-900">07:00</option>
+											<option value="07:30" class="bg-blue-900">07:30</option>
+											<option value="08:00" class="bg-blue-900">08:00</option>
+											<option value="08:30" class="bg-blue-900">08:30</option>
+											<option value="09:00" class="bg-blue-900">09:00</option>
+											<option value="09:30" class="bg-blue-900">09:30</option>
+											<option value="10:00" class="bg-blue-900">10:00</option>
+											<option value="10:30" class="bg-blue-900">10:30</option>
+											<option value="11:00" class="bg-blue-900">11:00</option>
+											<option value="11:30" class="bg-blue-900">11:30</option>
+											<option value="12:00" class="bg-blue-900">12:00</option>
+											<option value="13:00" class="bg-blue-900">13:00</option>
+											<option value="13:30" class="bg-blue-900">13:30</option>
+											<option value="14:00" class="bg-blue-900">14:00</option>
+										</select>
+									</div>
+								</div>
+
+								<!-- Tombol Kirim -->
+								<button onclick="kirimBooking()"
+									class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-extrabold py-4 rounded-xl shadow-lg hover:opacity-90 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+									<i class="ph-bold ph-paper-plane-tilt"></i> Kirim Booking
+								</button>
+							</div>
+						</div>
+
+						<!-- RIWAYAT BOOKING -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6">
+							<div class="flex items-center justify-between mb-5">
+								<h4 class="font-extrabold text-white text-sm flex items-center gap-2">
+									<i class="ph-fill ph-clock-countdown text-emerald-400"></i> Riwayat Bookingku
+								</h4>
+								<button onclick="muatRiwayatBooking()"
+									class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/70 hover:text-white px-3 py-1.5 rounded-full text-[10px] font-bold transition">
+									<i class="ph-bold ph-arrows-clockwise"></i> Refresh
+								</button>
+							</div>
+
+							<!-- Filter Tab -->
+							<div class="flex gap-2 mb-4 flex-wrap">
+								<button onclick="filterBookingPengguna('Semua', this)"
+									class="booking-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-amber-500 text-blue-900 border-amber-500">
+									Semua
+								</button>
+								<button onclick="filterBookingPengguna('Menunggu', this)"
+									class="booking-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Menunggu
+								</button>
+								<button onclick="filterBookingPengguna('Dikonfirmasi', this)"
+									class="booking-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Dikonfirmasi
+								</button>
+								<button onclick="filterBookingPengguna('Selesai', this)"
+									class="booking-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Selesai
+								</button>
+								<button onclick="filterBookingPengguna('Ditolak', this)"
+									class="booking-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Ditolak
+								</button>
+								<button onclick="filterBookingPengguna('Dibatalkan', this)"
+									class="booking-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Dibatalkan
+								</button>
+							</div>
+
+							<div id="booking-pengguna-list" class="space-y-3">
+								<p class="text-blue-300/60 text-sm text-center py-6 italic">Memuat riwayat...</p>
+							</div>
+							<div id="booking-pengguna-paginasi" class="mt-4"></div>
+						</div>
+
+					</div>
+				</div>
+				<div id="layanan-saran" class="layanan-sub hidden">
+					<div class="min-h-screen px-4 py-10 max-w-2xl mx-auto">
+
+						<!-- Header -->
+						<div class="flex items-center gap-4 mb-8">
+							<button onclick="navigasiLayanan('layanan-dashboard')"
+								class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition shrink-0">
+								<i class="ph-bold ph-arrow-left"></i>
+							</button>
+							<div>
+								<h3 class="text-xl font-extrabold text-white">Kotak Saran</h3>
+								<p class="text-blue-200/60 text-xs mt-0.5">Sampaikan saranmu untuk sekolah</p>
+							</div>
+						</div>
+
+						<!-- Form Saran -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6 mb-6">
+							<h4 class="font-extrabold text-white text-sm mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-pencil-line text-amber-400"></i> Tulis Saran Baru
+							</h4>
+							<div class="space-y-4">
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Nama Pengirim</label>
+									<input id="saran-nama" type="text" readonly
+										class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white/60 outline-none cursor-not-allowed">
+								</div>
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">Isi Saran</label>
+									<textarea id="saran-isi" rows="5" placeholder="Tuliskan saranmu di sini..."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-amber-400/50 focus:bg-white/10 transition resize-none"></textarea>
+								</div>
+								<button onclick="kirimSaran()"
+									class="w-full bg-gradient-to-r from-amber-500 to-amber-400 text-blue-900 font-extrabold py-4 rounded-xl shadow-lg hover:shadow-amber-500/30 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+									<i class="ph-bold ph-paper-plane-tilt"></i> Kirim Saran
+								</button>
+							</div>
+						</div>
+
+						<!-- Riwayat Saran -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6">
+							<h4 class="font-extrabold text-white text-sm mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-clock-countdown text-amber-400"></i> Riwayat Saranku
+							</h4>
+							<div id="riwayat-saran" class="space-y-3">
+								<p class="text-blue-300/60 text-sm text-center py-6 italic">Memuat riwayat...</p>
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<div id="layanan-izin" class="layanan-sub hidden">
+					<div class="min-h-screen px-4 py-10 max-w-2xl mx-auto">
+
+						<!-- Header -->
+						<div class="flex items-center gap-4 mb-8">
+							<button onclick="navigasiLayanan('layanan-dashboard')"
+								class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition shrink-0">
+								<i class="ph-bold ph-arrow-left"></i>
+							</button>
+							<div>
+								<h3 class="text-xl font-extrabold text-white">Pengajuan Izin</h3>
+								<p class="text-blue-200/60 text-xs mt-0.5">Ajukan izin tidak hadir atau sakit</p>
+							</div>
+						</div>
+
+						<!-- FORM PENGAJUAN -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6 mb-6">
+							<h4 class="font-extrabold text-white text-sm mb-5 flex items-center gap-2">
+								<i class="ph-fill ph-door-open text-violet-400"></i> Buat Pengajuan Baru
+							</h4>
+
+							<div class="space-y-4">
+
+								<!-- Pilih Guru BK -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Pilih Guru BK <span class="text-red-400">*</span>
+									</label>
+									<div id="izin-list-guru" class="grid grid-cols-1 gap-2">
+										<div class="flex items-center gap-2 text-blue-300/60 text-xs py-3">
+											<div class="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin"></div>
+											Memuat daftar Guru BK...
+										</div>
+									</div>
+								</div>
+
+								<!-- Jenis Izin -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Jenis Izin <span class="text-red-400">*</span>
+									</label>
+									<div class="grid grid-cols-2 gap-3">
+										<button onclick="pilihJenisIzin('Tidak Hadir', this)"
+											id="izin-btn-tidakhadir"
+											class="izin-jenis-btn py-3 rounded-xl text-xs font-bold border-2 border-white/15 text-white/60 hover:border-violet-400/50 hover:text-white transition flex items-center justify-center gap-2">
+											<i class="ph-fill ph-calendar-x text-base"></i> Tidak Hadir
+										</button>
+										<button onclick="pilihJenisIzin('Sakit', this)"
+											id="izin-btn-sakit"
+											class="izin-jenis-btn py-3 rounded-xl text-xs font-bold border-2 border-white/15 text-white/60 hover:border-violet-400/50 hover:text-white transition flex items-center justify-center gap-2">
+											<i class="ph-fill ph-first-aid text-base"></i> Sakit
+										</button>
+									</div>
+								</div>
+
+								<!-- Tanggal Mulai & Selesai -->
+								<div class="grid grid-cols-2 gap-3">
+									<div>
+										<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+											Tanggal Mulai <span class="text-red-400">*</span>
+										</label>
+										<input id="izin-tgl-mulai" type="date"
+											class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-violet-400/50 focus:bg-white/10 transition [color-scheme:dark]">
+									</div>
+									<div>
+										<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+											Tanggal Selesai <span class="text-red-400">*</span>
+										</label>
+										<input id="izin-tgl-selesai" type="date"
+											class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-violet-400/50 focus:bg-white/10 transition [color-scheme:dark]">
+									</div>
+								</div>
+
+								<!-- Keterangan -->
+								<div>
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Keterangan <span class="text-red-400">*</span>
+									</label>
+									<textarea id="izin-keterangan" rows="3" maxlength="300"
+										placeholder="Jelaskan alasan izinmu secara singkat..."
+										class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-violet-400/50 focus:bg-white/10 transition resize-none"></textarea>
+									<p class="text-white/30 text-[10px] mt-1 text-right" id="izin-ket-counter">0/300</p>
+								</div>
+
+								<!-- Upload Surat (muncul jika Sakit) -->
+								<div id="izin-upload-wrap" class="hidden">
+									<label class="block text-[10px] font-bold text-blue-300 uppercase tracking-widest mb-2">
+										Surat Keterangan Sakit
+										<span class="text-white/30 normal-case font-normal">(opsional; gambar otomatis dikompres, PDF maks. 1 MB)</span>
+									</label>
+									<input id="izin-surat-input" type="file" accept="image/*,application/pdf" class="hidden"
+										onchange="handleUploadSuratIzin(this)">
+									<button onclick="document.getElementById('izin-surat-input').click()"
+										id="izin-surat-btn"
+										class="w-full bg-white/5 border-2 border-dashed border-white/20 rounded-xl px-4 py-5 text-sm text-white/40 hover:border-violet-400/50 hover:text-white/60 hover:bg-white/10 transition flex flex-col items-center gap-2">
+										<i class="ph-fill ph-upload-simple text-2xl"></i>
+										<span class="text-xs">Klik untuk unggah surat (PNG/JPG/PDF)</span>
+									</button>
+									<!-- Preview -->
+									<div id="izin-surat-preview" class="hidden mt-3 relative">
+										<div class="flex items-center gap-3 bg-violet-500/20 border border-violet-500/30 rounded-xl px-4 py-3">
+											<i class="ph-fill ph-file-check text-violet-400 text-2xl shrink-0"></i>
+											<div class="flex-1 min-w-0">
+												<p id="izin-surat-nama" class="text-white text-xs font-bold truncate">-</p>
+												<p class="text-violet-300/60 text-[10px]">File berhasil diunggah</p>
+											</div>
+											<button onclick="hapusSuratIzin()"
+												class="w-7 h-7 bg-red-500/20 text-red-400 rounded-lg flex items-center justify-center hover:bg-red-500 hover:text-white transition shrink-0">
+												<i class="ph-bold ph-x text-xs"></i>
+											</button>
+										</div>
+									</div>
+									<input type="hidden" id="izin-surat-url" value="">
+								</div>
+
+								<!-- Tombol Kirim -->
+								<button onclick="kirimPengajuanIzin()"
+									class="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white font-extrabold py-4 rounded-xl shadow-lg hover:opacity-90 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+									<i class="ph-bold ph-paper-plane-tilt"></i> Kirim Pengajuan Izin
+								</button>
+
+							</div>
+						</div>
+
+						<!-- RIWAYAT IZIN -->
+						<div class="bg-white/10 backdrop-blur border border-white/15 rounded-[2rem] p-6">
+							<div class="flex items-center justify-between mb-5">
+								<h4 class="font-extrabold text-white text-sm flex items-center gap-2">
+									<i class="ph-fill ph-clock-countdown text-amber-400"></i> Riwayat Izinku
+								</h4>
+								<button onclick="muatRiwayatIzin()"
+									class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/70 hover:text-white px-3 py-1.5 rounded-full text-[10px] font-bold transition">
+									<i class="ph-bold ph-arrows-clockwise"></i> Refresh
+								</button>
+							</div>
+
+							<!-- Filter -->
+							<div class="flex gap-2 mb-4 flex-wrap">
+								<button onclick="filterIzinPengguna('Semua', this)"
+									class="izin-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-amber-500 text-blue-900 border-amber-500">
+									Semua
+								</button>
+								<button onclick="filterIzinPengguna('Masuk', this)"
+									class="izin-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Menunggu
+								</button>
+								<button onclick="filterIzinPengguna('Disetujui', this)"
+									class="izin-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Disetujui
+								</button>
+								<button onclick="filterIzinPengguna('Ditolak', this)"
+									class="izin-filter-btn px-4 py-1.5 rounded-full text-[10px] font-bold border transition bg-white/5 text-white/60 border-white/15 hover:border-amber-400/50 hover:text-white">
+									Ditolak
+								</button>
+							</div>
+
+							<div id="izin-pengguna-list" class="space-y-3">
+								<p class="text-blue-300/60 text-sm text-center py-6 italic">Memuat riwayat...</p>
+							</div>
+							<div id="izin-pengguna-paginasi" class="mt-4"></div>
+						</div>
+
+					</div>
+				</div>
+
+			</div>
+			
+			<div id="page-pengumuman" class="public-page hidden ab-wrap" style="padding-top:40px;padding-bottom:56px">
+				<div style="max-width:760px">
+					<h2 class="ab-page-title">Pengumuman</h2>
+					<p class="ab-lead" style="margin-bottom:24px">Informasi resmi dan terkini dari ruang Bimbingan &amp; Konseling.</p>
+					<div id="pengumuman-container"></div>
+				</div>
+			</div>
+
+			<div id="page-portal" class="public-page hidden portal-page-wrap">
+				<div class="ab-wrap" style="padding-top:40px;padding-bottom:16px">
+					<h2 class="ab-page-title">Aplikasi BK</h2>
+					<p class="ab-lead" style="margin-bottom:20px">Akses seluruh aplikasi Bimbingan &amp; Konseling dari satu halaman.</p>
+					<div class="ab-portal-bar">
+						<label class="ab-search">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#46526F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"></path></svg>
+							<input id="cari-portal" type="search" aria-label="Cari aplikasi" placeholder="Cari aplikasi…" oninput="cariPortal(this.value)" autocomplete="off">
+						</label>
+						<span id="portal-count" class="ab-portal-count"></span>
+					</div>
+				</div>
+				<div class="ab-wrap" style="padding-top:12px;padding-bottom:56px">
+					<p id="portal-kosong" class="ab-empty" hidden>Tidak ada aplikasi yang cocok. Coba kata kunci lain.</p>
+					<div id="portal-container" class="ab-app-grid ab-app-grid-lebar"></div>
+				</div>
+			</div>
+
+            <div id="page-video" class="public-page hidden py-10 px-4 max-w-7xl mx-auto">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-2 border-l-4 border-red-500 pl-4">Galeri Video</h3>
+                    <p class="text-slate-500 text-sm ml-5">Kumpulan tayangan edukasi dan bimbingan.</p>
+                </div>
+                <div id="video-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div id="page-berita" class="public-page hidden py-10 px-4 max-w-7xl mx-auto">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-2 border-l-4 border-blue-500 pl-4">Kabar & Informasi</h3>
+                    <p class="text-slate-500 text-sm ml-5">Informasi terbaru seputar kegiatan dan layanan BK.</p>
+                </div>
+                <div id="berita-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div id="page-karya" class="public-page hidden py-10 px-4 max-w-7xl mx-auto">
+                <div class="ab-switch" role="tablist" aria-label="Karya dan Galeri">
+                    <button type="button" class="is-active" onclick="navigasiPublic('page-karya', document.querySelector('[data-pages~=&quot;page-karya&quot;]'))">Karya siswa</button>
+                    <button type="button" class="" onclick="navigasiPublic('page-galeri', document.querySelector('[data-pages~=&quot;page-karya&quot;]'))">Galeri kegiatan</button>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-2 border-l-4 border-purple-500 pl-4">Karya Siswa</h3>
+                    <p class="text-slate-500 text-sm ml-5">Apresiasi hasil kreativitas dan bakat siswa.</p>
+                </div>
+                <div id="karya-container" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+            </div>
+
+            <div id="page-galeri" class="public-page hidden py-10 px-4 max-w-7xl mx-auto">
+                <div class="ab-switch" role="tablist" aria-label="Karya dan Galeri">
+                    <button type="button" class="" onclick="navigasiPublic('page-karya', document.querySelector('[data-pages~=&quot;page-karya&quot;]'))">Karya siswa</button>
+                    <button type="button" class="is-active" onclick="navigasiPublic('page-galeri', document.querySelector('[data-pages~=&quot;page-karya&quot;]'))">Galeri kegiatan</button>
+                </div>
+                <div class="mb-8">
+                    <h3 class="text-2xl font-extrabold text-slate-900 mb-2 border-l-4 border-pink-500 pl-4">Dokumentasi Kegiatan</h3>
+                    <p class="text-slate-500 text-sm ml-5">Jejak visual aktivitas Bimbingan Konseling.</p>
+                </div>
+                <div id="galeri-container" class="columns-2 md:columns-4 gap-4 space-y-4"></div>
+            </div>
+
+            <div id="page-qna" class="public-page hidden ab-wrap" style="padding-top:40px;padding-bottom:56px">
+                <div class="qna-kepala">
+                    <h2 class="ab-page-title">Tanya Jawab</h2>
+                    <p>Pertanyaan yang sering diajukan seputar layanan kami.</p>
+                    <input id="qna-cari" type="search" placeholder="Cari pertanyaan..." aria-label="Cari pertanyaan" oninput="cariQnA(this.value)">
+                </div>
+                <p id="qna-kosong" class="ab-empty" hidden>Pertanyaan tidak ditemukan. Coba kata lain.</p>
+                <div id="qna-container"></div>
+            </div>
+
+           <div id="page-testimoni" class="public-page hidden py-10 px-4 max-w-7xl mx-auto">
+				<div class="mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+					<div>
+						<h3 class="text-2xl font-extrabold text-slate-900 mb-2 border-l-4 border-amber-600 pl-4">Suara Mereka</h3>
+						<p class="text-slate-500 text-sm ml-5">Apa kata warga sekolah mengenai layanan SOBAT BK?</p>
+					</div>
+					<button onclick="formTambahTestimoni()"
+						class="shrink-0 flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-400 text-blue-900 font-extrabold px-6 py-3 rounded-full shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 hover:-translate-y-0.5 transition text-sm">
+						<i class="ph-bold ph-pencil-line"></i> Tulis Testimoni
+					</button>
+				</div>
+				<div id="testimoni-container" class="columns-1 md:columns-3 gap-6 space-y-6"></div>
+			</div>
+
+            <div id="page-detail" class="public-page hidden py-10 px-4 max-w-4xl mx-auto">
+                <button onclick="navigasiPublic(kembaliKePage, null)" class="mb-6 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-blue-600 transition bg-white px-4 py-2 rounded-full shadow-sm w-max border border-slate-200">
+                    <i class="ph-bold ph-arrow-left"></i> Kembali ke Daftar
+                </button>
+                <div class="bg-white p-6 md:p-10 rounded-[2rem] shadow-sm border border-slate-100">
+                    <div class="w-full h-64 md:h-96 rounded-2xl overflow-hidden mb-8 shadow-sm">
+                        <img id="detail-gambar" src="" class="w-full h-full object-cover">
+                    </div>
+                    <h2 id="detail-judul" class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">Judul</h2>
+                    <div id="detail-meta" class="flex items-center gap-4 text-xs font-bold text-slate-400 mb-8 pb-6 border-b border-slate-200"></div>
+                    <div id="detail-isi" class="text-slate-700 leading-relaxed text-justify whitespace-pre-line text-lg"></div>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="ab-footer">
+            <div class="ab-wrap ab-footer-in">
+                <span class="ab-footer-tag">Melayani dengan hati, membimbing ke arah presisi</span>
+                <span class="ab-footer-sub">SOBAT BK · Sistem Online Layanan BK &amp; Administrasi Terpadu</span>
+                <span class="ab-footer-school" data-identitas="nama"></span>
+                <span class="ab-footer-copy">by Mappaguru Online<br>© 2026 Hak Cipta Dilindungi Undang-Undang</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="dashboard-view" class="hidden flex-1 flex flex-col md:flex-row bg-slate-50 h-screen overflow-hidden relative">
+        
+        <div id="mobile-sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm"></div>
+
+        <aside id="sidebar" class="fixed md:relative z-50 w-64 h-full glass-dark text-slate-300 flex flex-col shadow-2xl transition-transform duration-300 transform -translate-x-full md:translate-x-0">
+            <div class="h-20 flex items-center justify-between px-6 border-b border-slate-700/50">
+                <div class="flex items-center gap-3">
+                    <i class="ph-fill ph-shield-check text-amber-500 text-3xl"></i>
+                    <span class="font-bold text-white text-lg tracking-wide">SOBAT BK</span>
+                </div>
+                <button onclick="toggleSidebar()" class="md:hidden text-slate-400 hover:text-white"><i class="ph-bold ph-x text-xl"></i></button>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 hide-scroll" id="sidebar-menu"></nav>
+            <div class="p-4 border-t border-slate-700/50">
+                <button onclick="logout()" class="w-full flex items-center justify-center gap-2 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white py-3 rounded-xl transition font-bold text-sm">
+                    <i class="ph-bold ph-sign-out"></i> Akhiri Sesi
+                </button>
+            </div>
+        </aside>
+
+        <main class="flex-1 flex flex-col h-full overflow-hidden relative z-10">
+           <!-- HEADER DASHBOARD MEWAH -->
+			<header class="h-auto min-h-[5rem] py-3 glass flex items-center justify-between px-4 md:px-8 border-b border-slate-200/50 shadow-[0_4px_30px_rgba(0,0,0,0.03)] z-20 shrink-0 relative overflow-hidden">
+				<!-- Efek Cahaya Latar Belakang (Ambient Glow) -->
+				<div class="absolute top-0 right-1/4 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl pointer-events-none -translate-y-1/2"></div>
+				<div class="absolute bottom-0 left-1/4 w-64 h-64 bg-blue-600/5 rounded-full blur-3xl pointer-events-none translate-y-1/2"></div>
+
+				<div class="flex items-center gap-4 relative z-10">
+					<button onclick="toggleSidebar()" id="btn-mobile-sidebar" class="md:hidden text-slate-600 hover:text-blue-900 bg-white/50 border border-slate-200 p-2 rounded-xl hidden shadow-sm"><i class="ph-bold ph-list text-xl"></i></button>
+					<div class="flex flex-col">
+						<h2 id="dashboard-title" class="text-xl md:text-[1.75rem] font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-950 via-blue-800 to-blue-600 leading-tight tracking-tight drop-shadow-sm">Dashboard</h2>
+						<p class="text-[10px] font-extrabold text-amber-500 uppercase tracking-[0.2em] mt-1 flex items-center gap-1.5" id="sheet-subtitle">
+							<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span> Manajemen Data
+						</p>
+					</div>
+				</div>
+				
+				<!-- PANEL KANAN: Profil & Tombol Keluar Premium -->
+				<div class="flex items-center gap-3 relative z-10">
+					
+					<!-- Chip Profil Mewah (Sudah Bisa Diklik) -->
+					<div onclick="loadTableData('Guru')" class="flex items-center gap-3 bg-gradient-to-r from-slate-50 to-white pl-1.5 pr-4 py-1.5 rounded-[2rem] shadow-sm border border-slate-200/80 hover:shadow-md hover:border-blue-300 transition duration-300 cursor-pointer group" title="Lihat Profil Anda">
+						<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-500 via-yellow-400 to-orange-500 p-[2px] shadow-sm group-hover:rotate-6 transition duration-300 shrink-0">
+							<img id="header-avatar" src="" onerror="this.src='https://ui-avatars.com/api/?name=Admin&background=1e3a8a&color=fff'" class="w-full h-full rounded-full object-cover border-[1.5px] border-white bg-slate-100">
+						</div>
+						<div class="hidden md:flex flex-col justify-center">
+							<span id="user-display" class="font-extrabold text-slate-800 text-xs leading-tight group-hover:text-blue-700 transition">Admin BK</span>
+							<span class="text-[8px] font-extrabold text-slate-400 tracking-widest">GURU BK</span>
+						</div>
+					</div>
+
+					<!-- Tombol Keluar Bercahaya -->
+					<button onclick="logout()" class="group relative px-4 py-2.5 bg-gradient-to-r from-rose-500 to-red-600 text-white rounded-[1.25rem] font-extrabold text-xs shadow-lg shadow-red-500/30 hover:shadow-red-500/50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2 overflow-hidden border border-red-400/50" title="Akhiri Sesi">
+						<div class="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out skew-x-12"></div>
+						<i class="ph-bold ph-power text-base group-hover:rotate-90 transition-transform duration-500 relative z-10"></i>
+						<span class="hidden md:inline relative z-10">Keluar</span>
+					</button>
+
+				</div>
+			</header>
+			<!-- HEADER DASHBOARD MEWAH END -->
+
+            <div class="flex-1 overflow-auto p-4 md:p-8 relative">
+                <div class="glass-card bg-white rounded-3xl p-4 md:p-6 shadow-sm border border-slate-100 flex flex-col h-full">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <h3 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                            <i class="ph-fill ph-database text-blue-600"></i> Data <span id="table-name-display" class="text-amber-600">Terpilih</span>
+                        </h3>
+                        <button onclick="showFormModal('create')" class="w-full md:w-auto bg-blue-900 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-blue-900/20 hover:bg-blue-800 hover:-translate-y-0.5 transition flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-plus"></i> Tambah Data Baru
+                        </button>
+                    </div>
+                    
+                    <div id="dynamic-content-wrapper" class="flex-1 overflow-x-auto overflow-y-auto hide-scroll rounded-2xl border border-slate-100 bg-slate-50 p-2 md:p-4 relative">
+                        <div class="p-8 text-center text-slate-400 font-medium w-full flex flex-col items-center justify-center h-full">
+                            <div class="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-2"></div>
+                            Menyiapkan tabel...
+                        </div>
+                    </div>
+                </div>
+            </div>
+			
+			<!-- FOOTER GURU START -->
+                <footer class="bg-white border-t border-slate-200 py-3 px-6 shrink-0 z-20 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 rounded-md bg-amber-500 flex items-center justify-center text-white"><i class="ph-fill ph-shield-check text-[10px]"></i></div>
+                        <p class="text-[10px] font-extrabold text-slate-600 uppercase tracking-widest">SOBAT BK © 2026</p>
+                    </div>
+                    <p class="text-[9px] text-slate-400 font-bold tracking-wider uppercase"><span data-identitas="nama"></span> | Mappaguru Online</p>
+                </footer>
+                <!-- FOOTER GURU END -->
+			
+        </main>
+    </div>
+
+    <div id="iframe-modal" class="fixed inset-0 bg-slate-900/90 z-[100] hidden flex flex-col backdrop-blur-md transition-opacity duration-300 opacity-0">
+        <div class="h-16 flex justify-between items-center px-6 border-b border-slate-700 bg-slate-900">
+            <div style="min-width:0;flex:1;padding-right:12px"><p style="margin:0;font-size:11px;font-weight:700;color:#fcd34d">SOBAT BK SUPERAPP</p><h3 id="iframe-title" class="text-white font-bold" style="margin:0;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Membuka Aplikasi...</h3></div>
+            <button onclick="closeIframe()" class="w-8 h-8 bg-white/10 hover:bg-red-500 rounded-full text-white flex items-center justify-center transition"><i class="ph-bold ph-x"></i></button>
+        </div>
+        <div class="flex-1 w-full bg-white relative">
+            <div id="iframe-loader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 z-10">
+                <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-widest animate-pulse">Menghubungkan ke Server...</p>
+            </div>
+            <iframe id="app-iframe" class="w-full h-full border-none relative z-20" onload="document.getElementById('iframe-loader').classList.add('hidden')"></iframe>
+        </div>
+    </div>
+
+    <div id="crud-modal-overlay" class="fixed inset-0 bg-slate-900/70 z-[90] hidden items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300 opacity-0">
+        <div class="glass-card bg-white rounded-[2rem] max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl transform transition-transform duration-300 scale-95" id="crud-modal-content">
+            <div class="flex justify-between items-center p-6 border-b border-slate-100 shrink-0">
+                <h3 id="crud-modal-title" class="text-xl font-extrabold text-slate-800">Form</h3>
+                <button onclick="closeCrudModal()" class="w-8 h-8 bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-500 rounded-full flex items-center justify-center transition"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <div id="crud-modal-body" class="p-6 overflow-y-auto flex-1 space-y-4 hide-scroll bg-slate-50/50"></div>
+            <div class="p-6 border-t border-slate-100 bg-white shrink-0 flex gap-3 rounded-b-[2rem]" id="crud-modal-footer">
+                <button onclick="closeCrudModal()" class="flex-1 bg-slate-100 text-slate-600 py-3 rounded-xl font-bold hover:bg-slate-200 transition">Batal</button>
+                <button id="btn-save-crud" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition shadow-lg shadow-blue-600/30">Simpan Data</button>
+            </div>
+        </div>
+    </div>
+	
+	<!-- POPUP CHAT MOBILE GURU - dibuat sekali, konten diupdate -->
+	<div id="guru-chat-popup-mobile" class="hidden fixed inset-0 z-[200] flex flex-col bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800"></div>
+	<script src="../../shared/config.js"></script>
+	<script src="../../shared/sesi.js"></script>
+	<script src="../../shared/identitas.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+	<script src="script.js"></script>
+	<script src="katalog.js"></script>
+	<script src="realtime.js"></script>
+	<script src="guru.js"></script>
+	<script src="popup.js"></script>
+	<script src="kontak.js"></script>
+	<script src="riwayat.js"></script>
+	<script src="tampilan.js"></script>
+
+    
+</body>
+</html>
